@@ -24,9 +24,34 @@ public class GenomeCompressor {
      * { A, C, T, G } from standard input; compresses and writes the results to standard output.
      */
     public static void compress() {
+        // Read in the string
+        String str = BinaryStdIn.readString();
+        int length = str.length();
 
-        // TODO: complete the compress() method
+        // Let code know how many bits it needs to decode
+        BinaryStdOut.write(length);
 
+        for (int i = 0; i < length; i++) {
+            char nucleotide = str.charAt(i);
+
+            // Use A = 00, C = 10, G = 01, T = 11
+            if (nucleotide == 'A') {
+                BinaryStdOut.write(false);
+                BinaryStdOut.write(false);
+            }
+            else if (nucleotide == 'C') {
+                BinaryStdOut.write(true);
+                BinaryStdOut.write(false);
+            }
+            else if (nucleotide == 'G') {
+                BinaryStdOut.write(false);
+                BinaryStdOut.write(true);
+            }
+            else {
+                BinaryStdOut.write(true);
+                BinaryStdOut.write(true);
+            }
+        }
         BinaryStdOut.close();
     }
 
@@ -34,9 +59,29 @@ public class GenomeCompressor {
      * Reads a binary sequence from standard input; expands and writes the results to standard output.
      */
     public static void expand() {
+        // Int for when to stop
+        int stop = BinaryStdIn.readInt();
 
-        // TODO: complete the expand() method
+        for (int i = 0; i < stop; i++) {
+            // Get the two bits
+            boolean firstBit = BinaryStdIn.readBoolean();
+            boolean secondBit = BinaryStdIn.readBoolean();
 
+            // Check cases
+            if (!firstBit && !secondBit) {
+                BinaryStdOut.write('A');
+            }
+            else if (firstBit && !secondBit) {
+                BinaryStdOut.write('C');
+            }
+            // Don't need to include the second bit because it has to be true
+            else if (!firstBit) {
+                BinaryStdOut.write('G');
+            }
+            else {
+                BinaryStdOut.write('T');
+            }
+        }
         BinaryStdOut.close();
     }
 
